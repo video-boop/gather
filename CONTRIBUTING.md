@@ -14,7 +14,7 @@ Thanks for your interest in Gather. Outside contributions are welcome, and every
 1. Fork the repository and clone your fork.
 2. Install Node.js 22 or newer, then run `npm ci`.
 3. Copy `.env.example` to `.env.local` and add the URL and keys of a Supabase project you control. Never use production credentials.
-4. Set up the database as described in the README quickstart and [database/README.md](database/README.md). The baseline schema is not yet included in this repository; see the open issue about adding it.
+4. Set up the database as described in the README quickstart and [database/README.md](database/README.md). A local Supabase stack can be set up with `npx supabase start` and `npx supabase db reset`, which applies the baseline schema, every later migration and the demo seed.
 5. Start the app with `npm run dev` and open http://localhost:3000.
 6. Before opening a pull request, run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`.
 
