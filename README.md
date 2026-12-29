@@ -27,12 +27,26 @@ cp .env.example .env.local
 
 ### 2. Set up the database
 
-The files in `supabase/migrations/` are incremental migrations. The baseline schema they build on (for example `profiles`, `memberships`, `posts`, `spaces` and `events`) was created before migrations were tracked and is **not yet included in this repository**. Until a baseline migration is added (see the open issue), a brand-new Supabase project cannot be set up from this repository alone. If you already have a database with the baseline schema, apply the migrations in filename order:
+The schema lives in `supabase/migrations/`. The first file, `20260918000000_baseline_schema.sql`, creates the original community tables (`profiles`, `memberships`, `spaces`, `posts`, `comments`, `reactions`, `events`, `event_registrations` and `notifications`) plus the signup trigger and image buckets. Apply every migration in filename order to a new project.
+
+**Local Supabase (Supabase CLI and Docker):**
+
+```bash
+npx supabase start
+npx supabase db reset   # applies every migration in order, then supabase/seed.sql
+```
+
+`supabase start` prints the local API URL and keys; put them in `.env.local`.
+
+**Hosted Supabase project:**
 
 ```bash
 npx supabase link --project-ref <your-project-ref>
 npx supabase db push
+psql "<your-database-connection-string>" -f supabase/seed.sql   # optional demo data
 ```
+
+`supabase/seed.sql` contains fake demo data only (fictional members on the reserved `example.invalid` domain, a few groups, posts and events). Never load it into production.
 
 See [database/README.md](database/README.md) for the security checks.
 

@@ -1,7 +1,8 @@
 # Database migrations and security checks
 
-Gather's database schema lives in `supabase/migrations/`. Apply the files in filename
-order to your Supabase project, for example with the Supabase CLI:
+Gather's database schema lives in `supabase/migrations/`. The first file,
+`20260918000000_baseline_schema.sql`, creates the original community tables that the later
+incremental migrations build on. Apply the files in filename order to your Supabase project, for example with the Supabase CLI:
 
 ```bash
 supabase link --project-ref <your-project-ref>
