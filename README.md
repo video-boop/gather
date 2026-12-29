@@ -33,7 +33,7 @@ npm run build
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). All changes go through pull requests with maintainer review.
+See [CONTRIBUTING.md](CONTRIBUTING.md). All changes go through pull requests with maintainer review. Contributors sign the [Contributor License Agreement](CLA.md) once, on their first pull request.
 
 ## Security
 

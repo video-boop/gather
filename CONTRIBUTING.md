@@ -31,6 +31,18 @@ Thanks for your interest in Gather. Outside contributions are welcome, and every
 
 Do not open a public issue for a vulnerability. See [SECURITY.md](SECURITY.md).
 
+## Contributor License Agreement
+
+Before your pull request can be merged, you must sign the [Contributor License Agreement](CLA.md) (draft, pending legal review). The CLA lets Maitland Enterprises LLC use, sublicense and relicense contributions, including in commercial hosted offerings, while you keep ownership of your work.
+
+When you open a pull request, the CLA Assistant bot checks whether you have signed. If you have not, it comments on the pull request and the CLA check fails. To sign, reply on the pull request with this comment:
+
+```
+I have read the CLA Document and I hereby sign the CLA
+```
+
+You only need to sign once. Signatures are recorded in `signatures/cla.json` on the `cla-signatures` branch. If you contribute on behalf of an employer, see [CLA_CORPORATE.md](CLA_CORPORATE.md).
+
 ## License
 
-By contributing, you agree that your contributions are licensed under the Apache License, Version 2.0, as described in section 5 of the license.
+Contributions are accepted under the terms of the Contributor License Agreement. The project is distributed under the Apache License, Version 2.0.
