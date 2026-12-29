@@ -9,6 +9,19 @@ Thanks for your interest in Gather. Outside contributions are welcome, and every
 - Force-pushes and branch deletion on `main` are disabled.
 - Keep pull requests focused. One feature or fix per PR.
 
+## Development setup
+
+1. Fork the repository and clone your fork.
+2. Install Node.js 22 or newer, then run `npm ci`.
+3. Copy `.env.example` to `.env.local` and add the URL and keys of a Supabase project you control. Never use production credentials.
+4. Set up the database as described in the README quickstart and [database/README.md](database/README.md). The baseline schema is not yet included in this repository; see the open issue about adding it.
+5. Start the app with `npm run dev` and open http://localhost:3000.
+6. Before opening a pull request, run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`.
+
+## Finding something to work on
+
+Look for issues labeled `good first issue` or `help wanted`. Comment on an issue to say you are working on it, so two people don't duplicate work.
+
 ## How to contribute
 
 1. Open an issue first for anything larger than a small fix, so the approach can be agreed before you build it.

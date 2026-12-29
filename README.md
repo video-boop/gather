@@ -6,13 +6,45 @@ Built with Next.js, Supabase (Postgres, Auth, Storage) and Stripe. Community nam
 
 ## Status
 
-Pre-1.0.
+Pre-1.0. Expect rough edges. See the [good first issues](https://github.com/video-boop/gather/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) to get involved.
 
-## Getting started
+## Quickstart
 
-1. Copy `.env.example` to `.env.local` and fill in your Supabase and Stripe values.
-2. Apply the SQL files in `supabase/migrations/` in filename order. See [database/README.md](database/README.md).
-3. Run `npm ci && npm run dev` and open http://localhost:3000.
+You need Node.js 22 or newer, npm, and a Supabase project (a free hosted project is fine).
+
+```bash
+git clone https://github.com/video-boop/gather.git
+cd gather
+npm ci
+cp .env.example .env.local
+```
+
+### 1. Create a Supabase project
+
+1. Create a project at https://supabase.com (or run one locally with the Supabase CLI and Docker: `npx supabase start`).
+2. In **Project Settings → API**, copy the project URL, the anon key and the service-role key into `.env.local`.
+3. Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000`.
+
+### 2. Set up the database
+
+The files in `supabase/migrations/` are incremental migrations. The baseline schema they build on (for example `profiles`, `memberships`, `posts`, `spaces` and `events`) was created before migrations were tracked and is **not yet included in this repository**. Until a baseline migration is added (see the open issue), a brand-new Supabase project cannot be set up from this repository alone. If you already have a database with the baseline schema, apply the migrations in filename order:
+
+```bash
+npx supabase link --project-ref <your-project-ref>
+npx supabase db push
+```
+
+See [database/README.md](database/README.md) for the security checks.
+
+### 3. Run locally
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000.
+
+Stripe is only needed for paid membership checkout. Leave the Stripe values empty if you are working on other features.
 
 ## Checks
 
