@@ -1,0 +1,10 @@
+.custom-link-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .custom-link-editor { grid-template-columns: minmax(0, 1fr); }
+}

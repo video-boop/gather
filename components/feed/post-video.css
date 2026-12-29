@@ -1,0 +1,8 @@
+.post-video { margin: 12px 0; width: 100%; max-width: 560px; }
+.post-video-player { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: 10px; margin-bottom: 8px; }
+.post-video-preview { position: relative; display: flex; align-items: center; justify-content: center; width: min(100%, 320px); aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 1px solid var(--border2); border-radius: 10px; color: #fff; background: #17131f; cursor: pointer; font: inherit; margin-bottom: 8px; }
+.post-video-thumbnail { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.post-video-play { position: relative; display: grid; place-items: center; width: 52px; height: 36px; border-radius: 10px; background: #c00; color: #fff; font-size: 20px; box-shadow: 0 2px 12px #0008; }
+.post-video-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 12px; background: linear-gradient(transparent,#000d); text-align: left; font-size: 12px; }
+.post-video-preview:hover { border-color: var(--purple); }
+.post-video-preview:focus-visible { outline: 2px solid #b9aaff; outline-offset: 3px; }

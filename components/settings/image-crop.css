@@ -1,0 +1,14 @@
+.image-crop-dialog { background: #18181b; color: #fafafa; border: 1px solid #444; border-radius: 18px; padding: 24px; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; margin: auto; }
+.image-crop-dialog::backdrop { background: #000b; }
+.image-crop-dialog h2 { font-size: 22px; margin-bottom: 8px; }
+.image-crop-dialog p { font-size: 13px; color: #ccc; margin-bottom: 16px; }
+.image-crop-stage { position: relative; overflow: hidden; width: 100%; background: #090909; touch-action: none; cursor: grab; margin: 16px auto; }
+.image-crop-stage:active { cursor: grabbing; }
+.image-crop-stage img { position: absolute; max-width: none; user-select: none; pointer-events: none; }
+.image-crop-circle { border-radius: 50%; max-width: 300px; }
+.image-crop-dialog fieldset { border: 0; padding: 0; min-width: 0; }
+.image-crop-dialog label { display: grid; gap: 8px; margin-bottom: 16px; font-size: 13px; }
+.image-crop-dialog input { width: 100%; accent-color: #9175ff; min-height: 24px; }
+.image-crop-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+.image-crop-dialog button { min-height: 44px; }
+.image-crop-dialog [role=alert] { color: #fca5a5; margin-top: 12px; }

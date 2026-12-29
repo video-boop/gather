@@ -1,0 +1,17 @@
+.messages-page { width: 100%; max-width: 760px; min-width: 0; margin-inline: auto; }
+.messages-page .feed-header { align-items: center; gap: 12px; }
+.messages-page a { color: var(--purple); }
+.messages-empty { padding: 32px 24px; }
+.message-list { display: grid; padding: 12px; gap: 8px; }
+.message-preview { display: grid; gap: 5px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; text-decoration: none; min-width: 0; }
+.message-preview strong { color: var(--white); }
+.message-preview span { color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.message-preview small, .message-bubble small { color: var(--grey); }
+.message-thread { display: flex; flex-direction: column; gap: 12px; padding: 20px; min-height: 180px; }
+.message-bubble { max-width: min(85%, 540px); border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 15px; overflow-wrap: anywhere; }
+.message-bubble.own { align-self: flex-end; border-color: var(--purple); }
+.message-bubble p { white-space: pre-wrap; margin-bottom: 5px; }
+.message-composer { display: grid; gap: 10px; padding: 20px; border-top: 1px solid var(--border); }
+.message-composer textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border2); border-radius: 8px; padding: 12px; background: var(--surface); color: var(--white); font: inherit; resize: vertical; }
+.message-composer-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--grey); }
+.member-follow-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }

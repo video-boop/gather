@@ -1,0 +1,25 @@
+-- Run inside BEGIN and always ROLLBACK.
+create function pg_temp.group_assert(ok boolean) returns void language plpgsql as $$ begin if ok is distinct from true then raise exception 'Group security assertion failed'; end if; end $$;
+select set_config('test.group_user',gen_random_uuid()::text,true);
+select set_config('test.group_id',gen_random_uuid()::text,true);
+insert into auth.users(id,email,raw_user_meta_data) values(current_setting('test.group_user')::uuid,current_setting('test.group_user')||'@example.invalid','{}'::jsonb);
+insert into public.spaces(id,name,slug,description,category,sort_order,min_tier,is_active) values(current_setting('test.group_id')::uuid,'Group test',current_setting('test.group_id'),'','Custom interest',12,'training',false);
+set local role authenticated;
+select set_config('request.jwt.claim.sub',current_setting('test.group_user'),true);
+select pg_temp.group_assert((select count(*)=0 from public.spaces where id=current_setting('test.group_id')::uuid));
+reset role;
+update public.spaces set is_active=true where id=current_setting('test.group_id')::uuid;
+set local role authenticated;
+select pg_temp.group_assert((select count(*)=0 from public.spaces where id=current_setting('test.group_id')::uuid));
+reset role;
+update public.spaces set min_tier='free' where id=current_setting('test.group_id')::uuid;
+set local role authenticated;
+select pg_temp.group_assert((select category='Custom interest' and sort_order=12 from public.spaces where id=current_setting('test.group_id')::uuid));
+insert into public.posts(author_id,space_id,body,post_type) values(auth.uid(),current_setting('test.group_id')::uuid,'Group fixture','post');
+reset role;
+update public.spaces set is_active=false where id=current_setting('test.group_id')::uuid;
+set local role authenticated;
+select pg_temp.group_assert((select count(*)=0 from public.posts where space_id=current_setting('test.group_id')::uuid));
+reset role;
+select pg_temp.group_assert((select count(*)=1 from public.posts where space_id=current_setting('test.group_id')::uuid));
+select 'Group security tests passed' as result;

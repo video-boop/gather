@@ -1,0 +1,2 @@
+create index organization_service_recurrences_source_org_idx
+  on public.organization_service_recurrences(source_plan_id, organization_id);
