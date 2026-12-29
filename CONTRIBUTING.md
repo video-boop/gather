@@ -56,6 +56,18 @@ I have read the CLA Document and I hereby sign the CLA
 
 You only need to sign once. Signatures are recorded in `signatures/cla.json` on the `cla-signatures` branch. If you contribute on behalf of an employer, see [CLA_CORPORATE.md](CLA_CORPORATE.md).
 
+### Maintaining the CLA check
+
+GitHub blocks the `pull_request_target` event on public repositories unless a repository
+Actions policy allows it. Gather has an active policy, **Allow pull_request_target only for
+CLA Assistant**, scoped to `.github/workflows/cla.yml` and to the `pull_request_target` and
+`issue_comment` events. If you fork Gather or recreate the repository, create the same policy
+under **Settings → Actions → Policies**; otherwise the CLA workflow fails at startup.
+
+The CLA workflow runs the version of the workflow on `main` and does not check out pull request
+code. Its action is pinned to the commit for v2.6.1. Authors listed in `allowlist` do not need
+to sign. To rerun the check, a maintainer can comment `recheck` on the pull request.
+
 ## License
 
 Contributions are accepted under the terms of the Contributor License Agreement. The project is distributed under the Apache License, Version 2.0.
